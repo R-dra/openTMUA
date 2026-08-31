@@ -522,3 +522,866 @@
     "working": "First find the integral over the whole range. Let\n\n$$J = \\int_0^1 f(x)\\,dx$$\nReplacing $x$ by $1-x$ reflects the graph in the line $x = \\frac{1}{2}$. The range $0 \\le x \\le 1$ reflects onto itself, so the area underneath is unchanged:\n\n$$\\int_0^1 f(1-x)\\,dx = J$$\nBut the second equation says $f(1-x) = 1 - f(x)$, so this same integral is\n\n$$\\int_0^1 (1 - f(x))\\,dx = 1 - J$$\nHence\n$$J = 1 - J \\implies J = \\frac{1}{2}$$\n\\diagram{assets/diagrams/cantor-reflection.svg}{Two unit squares. Left: an increasing staircase graph of f with the region beneath it shaded and marked area J, and a dashed line at x = one half. Right: its mirror image, a decreasing staircase, with the region beneath shaded, marked area J and also area 1 minus J.}\nNow put $x = 3t$ in the first equation. This is allowed as long as $3t \\le 1$, that is $t \\le \\frac{1}{3}$:\n\n$$f(t) = \\frac{1}{2}f(3t)$$\nSo the graph over $0 \\le t \\le \\frac{1}{3}$ is the whole graph squashed: one third as wide and one half as tall. Squashing a shape this way multiplies its area by $\\frac{1}{3} \\times \\frac{1}{2}$, so\n\n$$\\int_0^{\\frac{1}{3}} f(x)\\,dx = \\frac{1}{3} \\times \\frac{1}{2} \\times J$$ $$= \\frac{1}{6} \\times \\frac{1}{2} = \\boxed{\\frac{1}{12}}$$\n\\diagram{assets/diagrams/cantor-squash.svg}{Three panels. First: the staircase graph of f in a square of width 1 and height 1, region beneath shaded, area J, with a dot at the left end of the middle plateau. Second: after putting x = 3t, the same graph squashed across into a box of width one third and height 1, area one third of J. Third: after halving, a box of width one third and height one half holding the graph of f over 0 to one third, area one sixth of J.} $^*$Note that the function in the diagrams has been carefully chosen to follow the rules given. When we follow these rules through, we find that compressing the graph (by $3$ times) and halving it gives the $\\textbf{same}$ function as the first $\\frac{1}{3}$ of the original graph. This therefore gives us the same area as the first $\\frac{1}{3}$ of the graph, which is exactly what the question asks for."
   }
 ]
+
+[
+  {
+    "paper": "Paper 1",
+    "topic": "Number Theory",
+    "difficulty": 6.0,
+    "source": "Rudra",
+    "stem": "The \\emph{digital root} of a positive integer is obtained by summing its digits, then summing the digits of the result, and repeating until a single digit remains. What is the digital root of $2^{2026}$?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$1$",
+        "correct": false
+      },
+      {
+        "key": "B",
+        "text": "$2$",
+        "correct": false
+      },
+      {
+        "key": "C",
+        "text": "$3$",
+        "correct": false
+      },
+      {
+        "key": "D",
+        "text": "$4$",
+        "correct": false
+      },
+      {
+        "key": "E",
+        "text": "$5$",
+        "correct": false
+      },
+      {
+        "key": "F",
+        "text": "$6$",
+        "correct": false
+      },
+      {
+        "key": "G",
+        "text": "$7$",
+        "correct": true
+      },
+      {
+        "key": "H",
+        "text": "$8$",
+        "correct": false
+      }
+    ],
+    "working": "\\textbf{Hints (use only what you need):} \\textbf{Hint 1:} Summing digits does not change a number's remainder on division by $9$. \\textbf{Hint 2:} So the digital root of $N$ is $N\\bmod9$ (with $9$ in place of $0$). Find $2^{2026}\\bmod9$. \\textbf{Hint 3:} The powers of $2$ modulo $9$ run $2,4,8,7,5,1$ and then repeat; find $2026\\bmod6$.\n\n\\textbf{Solution.} Digit-summing preserves the residue modulo $9$, so the digital root of $N$ is $N\\bmod9$ (writing $9$ for $0$). The powers of $2$ modulo $9$ cycle with period $6$: $2,4,8,7,5,1$. Since $2026=6\\times337+4$, we need the fourth term, which is $7$.\n\n\\emph{Key insight:} Digital root is nothing but ``mod 9'' in disguise; once you see that, no large number is ever computed.\n\n\\textbf{What each wrong option catches:} \\textbf{A} --- uses a cycle length of $2$ rather than $6$. \\textbf{B} --- reduces the exponent modulo $9$ instead of modulo $6$. \\textbf{D} --- takes $2026\\equiv2\\pmod6$. \\textbf{E} --- takes $2026\\equiv5\\pmod6$. \\textbf{H} --- takes $2026\\equiv3\\pmod6$."
+  },
+  {
+    "paper": "Paper 1",
+    "topic": "Algebra",
+    "difficulty": 6.0,
+    "source": "Rudra",
+    "stem": "What is the value of $$\\left(1-\\frac{1}{2^{2}}\\right)\\left(1-\\frac{1}{3^{2}}\\right)\\left(1-\\frac{1}{4^{2}}\\right)\\cdots\\left(1-\\frac{1}{10^{2}}\\right)?$$",
+    "options": [
+      {
+        "key": "A",
+        "text": "$0$",
+        "correct": false
+      },
+      {
+        "key": "B",
+        "text": "$\\frac{9}{20}$",
+        "correct": false
+      },
+      {
+        "key": "C",
+        "text": "$\\frac{1}{2}$",
+        "correct": false
+      },
+      {
+        "key": "D",
+        "text": "$\\frac{11}{20}$",
+        "correct": true
+      },
+      {
+        "key": "E",
+        "text": "$\\frac{5}{9}$",
+        "correct": false
+      },
+      {
+        "key": "F",
+        "text": "$\\frac{11}{18}$",
+        "correct": false
+      }
+    ],
+    "working": "\\textbf{Hints (use only what you need):} \\textbf{Hint 1:} Do not multiply. Factorise each bracket first. \\textbf{Hint 2:} $1-\\frac{1}{n^{2}}=\\frac{(n-1)(n+1)}{n^{2}}$, so the product splits into two chains that mostly cancel. \\textbf{Hint 3:} The product is $\\frac12\\cdot\\frac32\\cdot\\frac23\\cdot\\frac43\\cdots$; collect the surviving terms at each end.\n\n\\textbf{Solution.} $1-\\frac1{n^{2}}=\\frac{(n-1)(n+1)}{n\\cdot n}$. Writing the product as $\\prod_{n=2}^{10}\\frac{n-1}{n}\\cdot\\prod_{n=2}^{10}\\frac{n+1}{n}$, each chain telescopes: $\\frac{1}{10}\\times\\frac{11}{2}=\\frac{11}{20}$.\n\n\\emph{Key insight:} Difference of two squares turns a nine-factor product into two telescoping chains, each of which leaves only its endpoints.\n\n\\textbf{What each wrong option catches:} \\textbf{A} --- assumes a product of terms below $1$ collapses to $0$. \\textbf{B} --- telescopes with the wrong end terms. \\textbf{C} --- gives the limiting value as the number of factors grows. \\textbf{E} --- stops the product at $n=9$. \\textbf{F} --- uses $\\frac{n+1}{2n}$ with $n=9$."
+  },
+  {
+    "paper": "Paper 1",
+    "topic": "Number Theory",
+    "difficulty": 6.3,
+    "source": "Rudra",
+    "stem": "How many ordered pairs of positive integers $(a,b)$ satisfy $ab+a+b=95$?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$5$",
+        "correct": false
+      },
+      {
+        "key": "B",
+        "text": "$6$",
+        "correct": false
+      },
+      {
+        "key": "C",
+        "text": "$7$",
+        "correct": false
+      },
+      {
+        "key": "D",
+        "text": "$8$",
+        "correct": false
+      },
+      {
+        "key": "E",
+        "text": "$9$",
+        "correct": false
+      },
+      {
+        "key": "F",
+        "text": "$10$",
+        "correct": true
+      },
+      {
+        "key": "G",
+        "text": "$11$",
+        "correct": false
+      },
+      {
+        "key": "H",
+        "text": "$12$",
+        "correct": false
+      }
+    ],
+    "working": "\\textbf{Hints (use only what you need):} \\textbf{Hint 1:} The left-hand side is one term short of a product of two brackets. \\textbf{Hint 2:} Add $1$ to both sides: $(a+1)(b+1)=96$. \\textbf{Hint 3:} Count the ordered factorisations of $96$ into two factors, then discard those using the factor $1$.\n\n\\textbf{Solution.} Adding $1$: $(a+1)(b+1)=96$. Since $a,b\\ge1$, both factors are at least $2$. $96=2^{5}\\times3$ has $12$ divisors, and exactly two ordered factorisations use the factor $1$ ($1\\times96$ and $96\\times1$). That leaves $12-2=10$ ordered pairs.\n\n\\emph{Key insight:} ``$+1$ to both sides'' turns an awkward Diophantine equation into a divisor count.\n\n\\textbf{What each wrong option catches:} \\textbf{A} --- counts unordered pairs. \\textbf{B} --- counts unordered pairs and includes the excluded factorisation. \\textbf{C} --- enumeration stopped early. \\textbf{D} --- misses two factorisations. \\textbf{E} --- forgets one of the ten ordered pairs. \\textbf{G} --- includes one of $a=0$, $b=0$. \\textbf{H} --- includes $1\\times96$, which forces $a=0$."
+  },
+  {
+    "paper": "Paper 1",
+    "topic": "Sequences and Series",
+    "difficulty": 6.5,
+    "source": "Rudra",
+    "stem": "Let $u_{n}=4u_{n-1}-3u_{n-2}$ with $u_{1}=1$ and $u_{2}=2$. What does $\\frac{u_{k}}{u_{k-1}}$ tend towards as $k\\to\\infty$?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$1$",
+        "correct": false
+      },
+      {
+        "key": "B",
+        "text": "$\\frac{3}{2}$",
+        "correct": false
+      },
+      {
+        "key": "C",
+        "text": "$2$",
+        "correct": false
+      },
+      {
+        "key": "D",
+        "text": "$\\frac{5}{2}$",
+        "correct": false
+      },
+      {
+        "key": "E",
+        "text": "$3$",
+        "correct": true
+      },
+      {
+        "key": "F",
+        "text": "$4$",
+        "correct": false
+      },
+      {
+        "key": "G",
+        "text": "the limit does not exist",
+        "correct": false
+      }
+    ],
+    "working": "\\textbf{Hints (use only what you need):} \\textbf{Hint 1:} If $u_{k}/u_{k-1}\\to L$, what equation must $L$ satisfy? \\textbf{Hint 2:} Divide the recurrence by $u_{k-1}$ and let $k\\to\\infty$ to get $L=4-3/L$. \\textbf{Hint 3:} So $L^{2}-4L+3=0$; decide which of the two roots the ratio actually approaches.\n\n\\textbf{Solution.} The auxiliary equation is $t^{2}=4t-3$, i.e. $(t-1)(t-3)=0$, so $u_{n}=A+B\\cdot3^{n}$. Matching $u_{1}=1$, $u_{2}=2$ gives $B=\\frac16\\ne0$, so the $3^{n}$ term dominates and the ratio tends to $3$.\n\n\\emph{Key insight:} The limit is the dominant root --- but only when the initial conditions actually excite it, which is worth a five-second check.\n\n\\textbf{What each wrong option catches:} \\textbf{A} --- takes the smaller root of the auxiliary equation. \\textbf{B} --- uses $u_{2}/u_{1}$ scaled by the ratio of coefficients. \\textbf{C} --- assumes the ratio stays at its initial value $u_{2}/u_{1}$. \\textbf{D} --- computes $u_{3}/u_{2}$ and stops. \\textbf{F} --- reads the leading coefficient of the recurrence as the limit. \\textbf{G} --- concludes the two roots make the ratio oscillate."
+  },
+  {
+    "paper": "Paper 1",
+    "topic": "Algebra",
+    "difficulty": 6.2,
+    "source": "Rudra",
+    "stem": "How many real solutions are there to $8^{x}-2\\cdot4^{x}-5\\cdot2^{x}+6=0$?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$0$",
+        "correct": false
+      },
+      {
+        "key": "B",
+        "text": "$1$",
+        "correct": false
+      },
+      {
+        "key": "C",
+        "text": "$2$",
+        "correct": true
+      },
+      {
+        "key": "D",
+        "text": "$3$",
+        "correct": false
+      },
+      {
+        "key": "E",
+        "text": "$4$",
+        "correct": false
+      },
+      {
+        "key": "F",
+        "text": "$5$",
+        "correct": false
+      },
+      {
+        "key": "G",
+        "text": "$6$",
+        "correct": false
+      }
+    ],
+    "working": "\\textbf{Hints (use only what you need):} \\textbf{Hint 1:} Every term is a power of $2^{x}$. \\textbf{Hint 2:} Put $t=2^{x}$ to get $t^{3}-2t^{2}-5t+6=0$, and remember $t>0$. \\textbf{Hint 3:} Factorise: $t=1$ is a root, leaving $t^{2}-t-6=(t-3)(t+2)$.\n\n\\textbf{Solution.} With $t=2^{x}>0$ the equation becomes $t^{3}-2t^{2}-5t+6=0=(t-1)(t-3)(t+2)$. The roots are $t=1,3,-2$, but $t=2^{x}$ is strictly positive, so $t=-2$ is rejected. Two values of $t$ survive, each giving exactly one $x$ (namely $x=0$ and $x=\\log_{2}3$), so there are $2$ solutions.\n\n\\emph{Key insight:} The substitution is routine; the marks are in remembering that $t>0$ silently deletes a root.\n\n\\textbf{What each wrong option catches:} \\textbf{A} --- concludes no rational root exists and stops. \\textbf{B} --- finds only $t=1$. \\textbf{D} --- counts $t=-2$, which no real $x$ produces."
+  },
+  {
+    "paper": "Paper 1",
+    "topic": "Algebra",
+    "difficulty": 7.0,
+    "source": "Rudra",
+    "stem": "The curves $y=5x(x+2)(x+4)(x+6)$ and $y=3x-7$ meet at four points. What is the sum of the $x$-coordinates of these four points?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$-60$",
+        "correct": false
+      },
+      {
+        "key": "B",
+        "text": "$-12$",
+        "correct": true
+      },
+      {
+        "key": "C",
+        "text": "$-\\frac{12}{5}$",
+        "correct": false
+      },
+      {
+        "key": "D",
+        "text": "$\\frac{12}{5}$",
+        "correct": false
+      },
+      {
+        "key": "E",
+        "text": "$12$",
+        "correct": false
+      },
+      {
+        "key": "F",
+        "text": "$60$",
+        "correct": false
+      }
+    ],
+    "working": "\\textbf{Hints (use only what you need):} \\textbf{Hint 1:} You are not being asked to solve anything --- you are being asked for a sum of roots. \\textbf{Hint 2:} Subtracting $3x-7$ from the quartic changes only the $x^{1}$ and $x^{0}$ coefficients, so the sum of the roots is untouched by the line. \\textbf{Hint 3:} The quartic is $5x^{4}+5(0+2+4+6)x^{3}+\\dots$, so the sum of the roots is $-\\frac{60}{5}$.\n\n\\textbf{Solution.} Intersections satisfy $p(x)=5x(x+2)(x+4)(x+6)-(3x-7)=0$. Subtracting a linear function alters only the coefficients of $x$ and $1$, so the coefficients of $x^{4}$ and $x^{3}$ are those of the product alone: $5$ and $5(0+2+4+6)=60$. By Vieta, the sum of the four roots is $-\\frac{60}{5}=-12$.\n\n\\emph{Key insight:} A line can never change the two leading coefficients of a quartic, so the sum of the roots is decided before you look at the line at all.\n\n\\textbf{What each wrong option catches:} \\textbf{A} --- takes $-b$ without dividing by the leading coefficient. \\textbf{C} --- divides by $5$ but forgets the leading $5$ inside the $x^{3}$ coefficient. \\textbf{D} --- as above, with the sign of $-b/a$ reversed. \\textbf{E} --- uses $+b/a$ instead of $-b/a$. \\textbf{F} --- sign error and no division by $a$."
+  },
+  {
+    "paper": "Paper 1",
+    "topic": "Algebra",
+    "difficulty": 6.8,
+    "source": "Rudra",
+    "stem": "A quartic function $f$ satisfies $f(1)=2$, $f(2)=5$, $f(3)=10$ and $f(4)=17$, and the coefficient of $x^{4}$ is $3$. What is $f(5)$?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$26$",
+        "correct": false
+      },
+      {
+        "key": "B",
+        "text": "$50$",
+        "correct": false
+      },
+      {
+        "key": "C",
+        "text": "$72$",
+        "correct": false
+      },
+      {
+        "key": "D",
+        "text": "$74$",
+        "correct": false
+      },
+      {
+        "key": "E",
+        "text": "$98$",
+        "correct": true
+      },
+      {
+        "key": "F",
+        "text": "$122$",
+        "correct": false
+      },
+      {
+        "key": "G",
+        "text": "$146$",
+        "correct": false
+      }
+    ],
+    "working": "\\textbf{Hints (use only what you need):} \\textbf{Hint 1:} Look at the four given values: $2,5,10,17$. What familiar function produces them? \\textbf{Hint 2:} $f(x)-(x^{2}+1)$ vanishes at $x=1,2,3,4$ and is still quartic with leading coefficient $3$. \\textbf{Hint 3:} So $f(x)=3(x-1)(x-2)(x-3)(x-4)+x^{2}+1$; now substitute $x=5$.\n\n\\textbf{Solution.} Since $f(n)=n^{2}+1$ for $n=1,2,3,4$, the quartic $g(x)=f(x)-(x^{2}+1)$ has roots $1,2,3,4$ and leading coefficient $3$, so $g(x)=3(x-1)(x-2)(x-3)(x-4)$ exactly. Hence $f(5)=3(4)(3)(2)(1)+5^{2}+1=72+26=98$.\n\n\\emph{Key insight:} Subtracting the obvious pattern converts four scattered data points into four roots, which pins the polynomial down completely.\n\n\\textbf{What each wrong option catches:} \\textbf{A} --- spots the pattern $n^{2}+1$ and stops there, ignoring the quartic part. \\textbf{B} --- uses a leading coefficient of $1$ in the auxiliary quartic. \\textbf{C} --- computes $3\\cdot4!$ but forgets to add back $x^{2}+1$. \\textbf{D} --- uses $2$ as the leading coefficient of the auxiliary quartic. \\textbf{F} --- uses $4$ rather than $3$ as the leading coefficient. \\textbf{G} --- uses $5$ as the leading coefficient."
+  },
+  {
+    "paper": "Paper 1",
+    "topic": "Algebra",
+    "difficulty": 6.5,
+    "source": "Rudra",
+    "stem": "Which of these values is the smallest?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$\\sqrt{\\frac{5}{2}}$",
+        "correct": true
+      },
+      {
+        "key": "B",
+        "text": "$\\log_{2}3$",
+        "correct": false
+      },
+      {
+        "key": "C",
+        "text": "$\\frac{8}{5}$",
+        "correct": false
+      },
+      {
+        "key": "D",
+        "text": "$\\frac{19}{12}$",
+        "correct": false
+      },
+      {
+        "key": "E",
+        "text": "$2^{2/3}$",
+        "correct": false
+      }
+    ],
+    "working": "\\textbf{Hints (use only what you need):} \\textbf{Hint 1:} All five sit between $1.5$ and $1.6$, so estimation will not separate them. Find one value to compare everything against. \\textbf{Hint 2:} $\\frac{19}{12}$ is a good pivot: squaring compares it to the surd, cubing compares it to $2^{2/3}$, and the twelfth power compares it to $\\log_{2}3$. \\textbf{Hint 3:} $\\left(\\frac{19}{12}\\right)^{2}=\\frac{361}{144}>\\frac52$, and $3^{12}=531441>524288=2^{19}$.\n\n\\textbf{Solution.} Use $\\frac{19}{12}$ as a pivot. $\\left(\\frac{19}{12}\\right)^{2}=\\frac{361}{144}=2.507\\ldots>\\frac52$, so $\\frac{19}{12}>\\sqrt{\\frac52}$. $\\left(\\frac{19}{12}\\right)^{3}=\\frac{6859}{1728}<4$, so $\\frac{19}{12}<4^{1/3}=2^{2/3}$. $\\log_{2}3>\\frac{19}{12}\\iff3^{12}>2^{19}$, and $3^{12}=531441>524288=2^{19}$, so $\\log_{2}3>\\frac{19}{12}$. Finally $\\frac85>\\frac{19}{12}$. Everything exceeds $\\frac{19}{12}$ except $\\sqrt{\\frac52}$, which is therefore smallest.\n\n\\emph{Key insight:} Choose one convenient rational as a pivot and compare everything to it; five pairwise comparisons collapse into four one-line checks.\n\n\\textbf{What each wrong option catches:} \\textbf{B} --- assumes a logarithm must be the smallest of a mixed list. \\textbf{C} --- picks the only ``plain'' fraction as an outlier. \\textbf{D} --- compares only against $\\frac85$ and stops. \\textbf{E} --- assumes a fractional power is small."
+  },
+  {
+    "paper": "Paper 1",
+    "topic": "Number Theory",
+    "difficulty": 6.4,
+    "source": "Rudra",
+    "stem": "What is the sum of the reciprocals of all the positive divisors of $720$?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$\\frac{1}{2418}$",
+        "correct": false
+      },
+      {
+        "key": "B",
+        "text": "$\\frac{1}{24}$",
+        "correct": false
+      },
+      {
+        "key": "C",
+        "text": "$\\frac{120}{403}$",
+        "correct": false
+      },
+      {
+        "key": "D",
+        "text": "$\\frac{3}{2}$",
+        "correct": false
+      },
+      {
+        "key": "E",
+        "text": "$\\frac{403}{120}$",
+        "correct": true
+      },
+      {
+        "key": "F",
+        "text": "$2418$",
+        "correct": false
+      }
+    ],
+    "working": "\\textbf{Hints (use only what you need):} \\textbf{Hint 1:} If $d$ divides $N$ then so does $N/d$. What does that do to the list of reciprocals? \\textbf{Hint 2:} $\\sum_{d\\mid N}\\frac1d=\\frac1N\\sum_{d\\mid N}d=\\frac{\\sigma(N)}{N}$. \\textbf{Hint 3:} $720=2^{4}\\cdot3^{2}\\cdot5$, so $\\sigma(720)=31\\times13\\times6$.\n\n\\textbf{Solution.} Pairing $d$ with $720/d$ shows $\\sum_{d\\mid720}\\frac1d=\\frac1{720}\\sum_{d\\mid720}d=\\frac{\\sigma(720)}{720}$. With $720=2^{4}\\cdot3^{2}\\cdot5$, $\\sigma(720)=(1+2+4+8+16)(1+3+9)(1+5)=31\\cdot13\\cdot6=2418$. Hence the sum is $\\frac{2418}{720}=\\frac{403}{120}$.\n\n\\emph{Key insight:} Divisors come in pairs multiplying to $N$, which converts a sum of reciprocals into a sum of divisors.\n\n\\textbf{What each wrong option catches:} \\textbf{A} --- takes the reciprocal of $\\sigma(720)$. \\textbf{B} --- divides the number of divisors by $720$. \\textbf{C} --- inverts the correct answer. \\textbf{D} --- uses only the factor $2^{4}$ in $\\sigma$. \\textbf{F} --- gives $\\sigma(720)$, the sum of the divisors themselves."
+  },
+  {
+    "paper": "Paper 1",
+    "topic": "Functions",
+    "difficulty": 6.6,
+    "source": "Rudra",
+    "stem": "Let $f(x)=\\ln\\left(x^{2}-4x+4\\right)$. Which of the following statements is true?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$f(x)=4$ has exactly one solution.",
+        "correct": false
+      },
+      {
+        "key": "B",
+        "text": "$f(x)=4$ has exactly two solutions.",
+        "correct": true
+      },
+      {
+        "key": "C",
+        "text": "$f(x)=-1$ has no solutions.",
+        "correct": false
+      },
+      {
+        "key": "D",
+        "text": "$f$ is defined for all real $x$.",
+        "correct": false
+      },
+      {
+        "key": "E",
+        "text": "$f$ is an increasing function on its domain.",
+        "correct": false
+      },
+      {
+        "key": "F",
+        "text": "$f(x)\\ge0$ for every $x$ in the domain of $f$.",
+        "correct": false
+      }
+    ],
+    "working": "\\textbf{Hints (use only what you need):} \\textbf{Hint 1:} Simplify the argument before doing anything else. \\textbf{Hint 2:} $x^{2}-4x+4=(x-2)^{2}$, so $f(x)=2\\ln|x-2|$, defined for all $x\\ne2$. \\textbf{Hint 3:} $f(x)=4$ means $|x-2|=e^{2}$ --- a modulus equation has two branches.\n\n\\textbf{Solution.} $x^{2}-4x+4=(x-2)^{2}$, so $f(x)=\\ln(x-2)^{2}=2\\ln|x-2|$, defined for all $x\\ne2$. Its range is all of $\\mathbb{R}$, and it decreases on $x<2$ then increases on $x>2$. $f(x)=4\\iff|x-2|=e^{2}\\iff x=2\\pm e^{2}$: exactly two solutions.\n\n\\emph{Key insight:} $\\ln$ of a perfect square is $2\\ln|\\cdot|$, not $2\\ln(\\cdot)$ --- the modulus is exactly what creates the second solution.\n\n\\textbf{What each wrong option catches:} \\textbf{A} --- solves $|x-2|=e^{2}$ on the positive branch only. \\textbf{C} --- assumes the range is bounded below. \\textbf{D} --- forgets that the argument vanishes at $x=2$. \\textbf{E} --- ignores the branch $x<2$. \\textbf{F} --- assumes a squared argument makes the logarithm non-negative."
+  },
+  {
+    "paper": "Paper 1",
+    "topic": "Functions",
+    "difficulty": 7.5,
+    "source": "Rudra",
+    "stem": "A function $f$ is defined for all real numbers. The function $f(x^{2}+4x+7)$ has roots at $x=-6$ and $x=2$, and a maximum value of $12$. Which row correctly describes $f(4x^{2}+4x+4)$?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Roots $x=-\\frac{5}{2}$ and $x=\\frac{3}{2}$; maximum value $12$",
+        "correct": true
+      },
+      {
+        "key": "B",
+        "text": "Roots $x=-\\frac{19}{2}$ and $x=\\frac{15}{2}$; maximum value $12$",
+        "correct": false
+      },
+      {
+        "key": "C",
+        "text": "Roots $x=-\\frac{5}{2}$ and $x=\\frac{3}{2}$; maximum value $3$",
+        "correct": false
+      },
+      {
+        "key": "D",
+        "text": "Roots $x=-\\frac{5}{2}$ and $x=\\frac{3}{2}$; maximum value $48$",
+        "correct": false
+      },
+      {
+        "key": "E",
+        "text": "Roots $x=-\\frac{3}{2}$ and $x=\\frac{5}{2}$; maximum value $12$",
+        "correct": false
+      },
+      {
+        "key": "F",
+        "text": "Roots $x=-6$ and $x=2$; maximum value $12$",
+        "correct": false
+      }
+    ],
+    "working": "\\textbf{Hints (use only what you need):} \\textbf{Hint 1:} You cannot find $f$. You can find the one input value at which $f$ vanishes, and the set of inputs each composite actually reaches. \\textbf{Hint 2:} $x^{2}+4x+7=(x+2)^{2}+3$ takes the value $19$ at both $x=-6$ and $x=2$, so $f(19)=0$; and $4x^{2}+4x+4=(2x+1)^{2}+3$ has exactly the same range $[3,\\infty)$. \\textbf{Hint 3:} Solve $(2x+1)^{2}+3=19$, and note that identical ranges force identical maximum values.\n\n\\textbf{Solution.} $x^{2}+4x+7=(x+2)^{2}+3$, which equals $19$ at $x=-6$ and $x=2$; hence $f(19)=0$. Its range is $[3,\\infty)$. Now $4x^{2}+4x+4=(2x+1)^{2}+3$ has the \\emph{same} range $[3,\\infty)$, so $f$ is evaluated over exactly the same set of inputs and the maximum value is again $12$. Roots occur where $(2x+1)^{2}+3=19$, i.e. $(2x+1)^{2}=16$, giving $x=\\frac32$ and $x=-\\frac52$.\n\n\\emph{Key insight:} Everything hinges on the \\emph{range} of the inner quadratic, not its formula: same range, same output values.\n\n\\textbf{What each wrong option catches:} \\textbf{B} --- applies the stretch in the wrong direction. \\textbf{C} --- divides the maximum by $4$ along with the argument. \\textbf{D} --- multiplies the maximum by the stretch factor. \\textbf{E} --- sign error when solving $(2x+1)^{2}=16$. \\textbf{F} --- assumes the roots are unchanged."
+  },
+  {
+    "paper": "Paper 1",
+    "topic": "Trigonometry",
+    "difficulty": 7.2,
+    "source": "Rudra",
+    "stem": "The graph of $y=\\sin(\\cos 2x)$ has period $P$ and maximum value $M$. Which row is correct?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$P=\\frac{\\pi}{2}$, $M=1$",
+        "correct": false
+      },
+      {
+        "key": "B",
+        "text": "$P=\\pi$, $M>1$",
+        "correct": false
+      },
+      {
+        "key": "C",
+        "text": "$P=\\frac{\\pi}{2}$, $M<1$",
+        "correct": false
+      },
+      {
+        "key": "D",
+        "text": "$P=\\pi$, $M=1$",
+        "correct": false
+      },
+      {
+        "key": "E",
+        "text": "$P=2\\pi$, $M=1$",
+        "correct": false
+      },
+      {
+        "key": "F",
+        "text": "$P=2\\pi$, $M<1$",
+        "correct": false
+      },
+      {
+        "key": "G",
+        "text": "$P=\\pi$, $M<1$",
+        "correct": true
+      }
+    ],
+    "working": "\\textbf{Hints (use only what you need):} \\textbf{Hint 1:} Treat the two questions separately: what inputs does the outer function actually receive, and what shifts leave the graph unchanged? \\textbf{Hint 2:} $\\cos$ is even, so replacing $x$ by $x+\\frac{\\pi}{2}$ sends $\\cos2x\\mapsto\\cos(2x+\\pi)=-\\cos2x$, which changes the value of $\\sin$; try $x+\\frac{\\pi}{2}$ against $x+\\pi$ carefully. \\textbf{Hint 3:} The inner function only takes values in $[-1,1]$, and $\\sin$ is increasing there, so $M=\\sin1$.\n\n\\textbf{Solution.} \\emph{Period.} $\\cos2x$ has period $\\pi$, so $P$ divides $\\pi$. Testing $\\frac{\\pi}{2}$: $\\cos(2x+\\pi)=-\\cos2x$ and $\\sin(-u)=-\\sin u\\ne\\sin u$ in general, so $\\frac{\\pi}{2}$ fails and $P=\\pi$. \\emph{Maximum.} $\\cos2x\\in[-1,1]$, and $\\sin$ is increasing on $[-1,1]$, so the greatest value is $\\sin1$. Since $1<\\frac{\\pi}{2}$, $\\sin1<1$. Hence $P=\\pi$ and $M<1$.\n\n\\emph{Key insight:} The outer function never sees an input outside $[-1,1]$, so it never gets near its own maximum.\n\n\\textbf{What each wrong option catches:} \\textbf{A} --- as above, and assumes the outer sine reaches $1$. \\textbf{B} --- confuses $\\sin$ with $\\tan$ on the outside. \\textbf{C} --- halves the period again after using $\\cos$ is even. \\textbf{D} --- assumes any sine graph has maximum $1$, ignoring the restricted input. \\textbf{E} --- both of the above. \\textbf{F} --- takes the period of $\\cos2x$ to be $2\\pi$."
+  },
+  {
+    "paper": "Paper 1",
+    "topic": "Probability",
+    "difficulty": 7.3,
+    "source": "Rudra",
+    "stem": "A biased coin shows heads with probability $\\frac13$. It is tossed repeatedly until two consecutive heads appear. What is the expected number of tosses?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$6$",
+        "correct": false
+      },
+      {
+        "key": "B",
+        "text": "$9$",
+        "correct": false
+      },
+      {
+        "key": "C",
+        "text": "$27$",
+        "correct": false
+      },
+      {
+        "key": "D",
+        "text": "$12$",
+        "correct": true
+      },
+      {
+        "key": "E",
+        "text": "$15$",
+        "correct": false
+      },
+      {
+        "key": "F",
+        "text": "$18$",
+        "correct": false
+      }
+    ],
+    "working": "\\textbf{Hints (use only what you need):} \\textbf{Hint 1:} Set up states by how many consecutive heads you currently hold: $0$ or $1$. \\textbf{Hint 2:} Let $E_{0}$ and $E_{1}$ be the expected further tosses from each state; write one equation for each, conditioning on the next toss. \\textbf{Hint 3:} $E_{1}=1+\\frac23E_{0}$ and $E_{0}=1+\\frac13E_{1}+\\frac23E_{0}$.\n\n\\textbf{Solution.} Let $E_{0}$ be the expected number of further tosses with no current run, $E_{1}$ with a run of one head. Then $E_{0}=1+\\frac13E_{1}+\\frac23E_{0}$, $E_{1}=1+\\frac13\\cdot0+\\frac23E_{0}$. The first gives $E_{0}=3+E_{1}$. Substituting: $E_{1}=1+\\frac23(3+E_{1})\\Rightarrow\\frac13E_{1}=3\\Rightarrow E_{1}=9$, so $E_{0}=12$.\n\n\\emph{Key insight:} In general the answer is $\\frac1p+\\frac1{p^{2}}=3+9$; a single failure sends you all the way back to the start, which is what makes the two terms add.\n\n\\textbf{What each wrong option catches:} \\textbf{A} --- lets a tail return to the one-head state instead of the start. \\textbf{B} --- uses $1/p^{2}$ only. \\textbf{C} --- uses $1/p^{3}$. \\textbf{E} --- adds an extra $1/p$ term. \\textbf{F} --- doubles $1/p^{2}$."
+  },
+  {
+    "paper": "Paper 1",
+    "topic": "Algebra",
+    "difficulty": 7.4,
+    "source": "Rudra",
+    "stem": "Machine $n$, where $n$ is a non-negative integer, can complete a job by itself in $3^{n}$ days. Let $f(k)$ be the time taken when machines $0$ to $k$ inclusive all work on the job simultaneously (their rates add). What is $f^{-1}\\left(\\frac{9}{13}\\right)$?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$1$",
+        "correct": false
+      },
+      {
+        "key": "B",
+        "text": "$2$",
+        "correct": true
+      },
+      {
+        "key": "C",
+        "text": "$3$",
+        "correct": false
+      },
+      {
+        "key": "D",
+        "text": "$4$",
+        "correct": false
+      },
+      {
+        "key": "E",
+        "text": "$9$",
+        "correct": false
+      },
+      {
+        "key": "F",
+        "text": "$13$",
+        "correct": false
+      },
+      {
+        "key": "G",
+        "text": "it does not exist",
+        "correct": false
+      }
+    ],
+    "working": "\\textbf{Hints (use only what you need):} \\textbf{Hint 1:} Rates add, times do not. Write down the combined rate first. \\textbf{Hint 2:} The combined rate is $\\sum_{n=0}^{k}3^{-n}=\\frac{3^{k+1}-1}{2\\cdot3^{k}}$, so $f(k)$ is its reciprocal. \\textbf{Hint 3:} Solve $\\frac{2\\cdot3^{k}}{3^{k+1}-1}=\\frac{9}{13}$ by cross-multiplying and treating $3^{k}$ as a single unknown.\n\n\\textbf{Solution.} The combined rate is the geometric sum $\\sum_{n=0}^{k}3^{-n}=\\frac{1-3^{-(k+1)}}{1-\\frac13}=\\frac{3^{k+1}-1}{2\\cdot3^{k}}$, so $f(k)=\\frac{2\\cdot3^{k}}{3^{k+1}-1}$. Setting this equal to $\\frac{9}{13}$: $26\\cdot3^{k}=9(3\\cdot3^{k}-1)=27\\cdot3^{k}-9$, so $3^{k}=9$ and $k=2$. (Check: $f(2)=\\frac{18}{26}=\\frac{9}{13}$.)\n\n\\emph{Key insight:} Treating $3^{k}$ as a single unknown turns an exponential equation into a linear one.\n\n\\textbf{What each wrong option catches:} \\textbf{A} --- stops one machine early. \\textbf{C} --- counts machines $1$ to $k$ instead of $0$ to $k$. \\textbf{D} --- mis-cross-multiplies to $3^{k}=81$. \\textbf{E} --- reads off the numerator of the given time. \\textbf{F} --- reads off the denominator. \\textbf{G} --- assumes $\\frac{9}{13}$ lies below the limiting time $\\frac23$."
+  },
+  {
+    "paper": "Paper 1",
+    "topic": "Combinatorics",
+    "difficulty": 6.9,
+    "source": "Rudra",
+    "stem": "How many ways are there to choose four numbers from $1,2,3,\\dots,20$ such that no two chosen numbers are consecutive? (Order does not matter.)",
+    "options": [
+      {
+        "key": "A",
+        "text": "$\\binom{17}{4}\\cdot 4!$",
+        "correct": false
+      },
+      {
+        "key": "B",
+        "text": "$\\binom{18}{4}$",
+        "correct": false
+      },
+      {
+        "key": "C",
+        "text": "$\\binom{20}{4}$",
+        "correct": false
+      },
+      {
+        "key": "D",
+        "text": "$\\binom{16}{4}$",
+        "correct": false
+      },
+      {
+        "key": "E",
+        "text": "$\\binom{20}{4}-\\binom{19}{3}$",
+        "correct": false
+      },
+      {
+        "key": "F",
+        "text": "$\\binom{17}{4}$",
+        "correct": true
+      }
+    ],
+    "working": "\\textbf{Hints (use only what you need):} \\textbf{Hint 1:} Think of the three gaps between your four chosen numbers: each must be at least $2$, not at least $1$. \\textbf{Hint 2:} Subtract $0,1,2,3$ from the four chosen values in increasing order; this turns a non-consecutive selection into an unrestricted one. \\textbf{Hint 3:} The map is a bijection onto $4$-element subsets of $\\{1,\\dots,17\\}$.\n\n\\textbf{Solution.} Write the chosen numbers as $a_{1}<a_{2}<a_{3}<a_{4}$ and set $b_{i}=a_{i}-(i-1)$. The non-consecutive condition $a_{i+1}\\ge a_{i}+2$ becomes $b_{i+1}>b_{i}$, and the $b_{i}$ range over $\\{1,\\dots,17\\}$. The correspondence is a bijection, so the count is $\\binom{17}{4}$.\n\n\\emph{Key insight:} Compressing the gaps by one converts ``no two adjacent'' into ``no condition at all'' on a smaller set.\n\n\\textbf{What each wrong option catches:} \\textbf{A} --- treats the selection as ordered. \\textbf{B} --- subtracts $2$ rather than $3$. \\textbf{C} --- ignores the restriction entirely. \\textbf{D} --- subtracts $4$ rather than $3$ from $20$. \\textbf{E} --- subtracts the arrangements containing at least one adjacent pair without inclusion--exclusion."
+  },
+  {
+    "paper": "Paper 1",
+    "topic": "Number Theory",
+    "difficulty": 6.7,
+    "source": "Rudra",
+    "stem": "Evaluate $$\\sum_{n=1}^{100}\\left\\lfloor\\sqrt{n}\\,\\right\\rfloor.$$",
+    "options": [
+      {
+        "key": "A",
+        "text": "$505$",
+        "correct": false
+      },
+      {
+        "key": "B",
+        "text": "$615$",
+        "correct": false
+      },
+      {
+        "key": "C",
+        "text": "$625$",
+        "correct": true
+      },
+      {
+        "key": "D",
+        "text": "$635$",
+        "correct": false
+      },
+      {
+        "key": "E",
+        "text": "$715$",
+        "correct": false
+      },
+      {
+        "key": "F",
+        "text": "$1000$",
+        "correct": false
+      }
+    ],
+    "working": "\\textbf{Hints (use only what you need):} \\textbf{Hint 1:} Group the terms by the value of $\\lfloor\\sqrt n\\rfloor$ rather than by $n$. \\textbf{Hint 2:} $\\lfloor\\sqrt n\\rfloor=k$ exactly when $k^{2}\\le n\\le k^{2}+2k$, which is $2k+1$ values of $n$. \\textbf{Hint 3:} So the sum is $\\sum_{k=1}^{9}k(2k+1)$ plus the single term from $n=100$.\n\n\\textbf{Solution.} $\\lfloor\\sqrt n\\rfloor=k$ for the $2k+1$ integers $n=k^{2},\\dots,(k+1)^{2}-1$. For $k=1,\\dots,9$ these blocks fill $n=1$ to $99$, and $n=100$ contributes $10$ on its own. Hence $\\sum_{k=1}^{9}k(2k+1)+10=2\\sum_{k=1}^{9}k^{2}+\\sum_{k=1}^{9}k+10=2(285)+45+10=625$.\n\n\\emph{Key insight:} Counting how many $n$ share each floor value replaces $100$ terms with $9$, and the stray $n=100$ is the whole trap.\n\n\\textbf{What each wrong option catches:} \\textbf{A} --- counts $2k$ values of $n$ for each $k$ instead of $2k+1$. \\textbf{B} --- omits the final term $n=100$. \\textbf{D} --- counts $n=100$ twice. \\textbf{E} --- runs $k$ up to $10$ over a full block. \\textbf{F} --- assumes every one of the $100$ terms equals $10$."
+  },
+  {
+    "paper": "Paper 1",
+    "topic": "Functions",
+    "difficulty": 7.8,
+    "source": "Rudra",
+    "stem": "Let $f_{0}(x)=x$ and $f_{n+1}(x)=\\left|f_{n}(x)-3\\right|$ for non-negative integers $n$. What is the sum of all real solutions of $f_{7}(x)=0$?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$0$",
+        "correct": false
+      },
+      {
+        "key": "B",
+        "text": "$3$",
+        "correct": false
+      },
+      {
+        "key": "C",
+        "text": "$7$",
+        "correct": false
+      },
+      {
+        "key": "D",
+        "text": "$21$",
+        "correct": true
+      },
+      {
+        "key": "E",
+        "text": "$24$",
+        "correct": false
+      },
+      {
+        "key": "F",
+        "text": "$63$",
+        "correct": false
+      },
+      {
+        "key": "G",
+        "text": "$147$",
+        "correct": false
+      }
+    ],
+    "working": "\\textbf{Hints (use only what you need):} \\textbf{Hint 1:} Do not try to unfold the modulus seven times. Work out the roots for $n=1,2,3$ and look at the pattern. \\textbf{Hint 2:} $f_{n+1}(x)=0$ means $f_{n}(x)=3$, and each root of $f_{n}$ splits into a pair spaced $6$ apart --- the root sets are arithmetic progressions of common difference $2k$. \\textbf{Hint 3:} $f_{n}$ has exactly $n$ roots, in arithmetic progression with mean $k=3$.\n\n\\textbf{Solution.} With $k=3$: $f_{1}=0$ at $x=3$; $f_{2}=0$ at $x=0,6$; $f_{3}=0$ at $x=-3,3,9$. In general $f_{n}$ has $n$ roots forming an arithmetic progression with common difference $2k=6$ and mean $k=3$. The sum is therefore $nk=7\\times3=21$.\n\n\\emph{Key insight:} The root set is an arithmetic progression whose mean is always $k$, so the sum is $nk$ without ever finding the roots individually.\n\n\\textbf{What each wrong option catches:} \\textbf{A} --- assumes the roots are symmetric about the origin. \\textbf{B} --- gives only the root of $f_{1}$. \\textbf{C} --- counts the roots instead of summing them. \\textbf{E} --- uses $8$ roots (off-by-one in the number of roots). \\textbf{F} --- sums an arithmetic progression with the wrong common difference. \\textbf{G} --- computes $n^{2}k$."
+  },
+  {
+    "paper": "Paper 1",
+    "topic": "Trigonometry",
+    "difficulty": 8.0,
+    "source": "Rudra",
+    "stem": "How many real solutions are there to $\\ln(\\cos x)=\\ln\\left(1-\\dfrac{2x}{3\\pi}\\right)$?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$0$",
+        "correct": false
+      },
+      {
+        "key": "B",
+        "text": "$1$",
+        "correct": false
+      },
+      {
+        "key": "C",
+        "text": "$2$",
+        "correct": true
+      },
+      {
+        "key": "D",
+        "text": "$3$",
+        "correct": false
+      },
+      {
+        "key": "E",
+        "text": "$4$",
+        "correct": false
+      },
+      {
+        "key": "F",
+        "text": "$5$",
+        "correct": false
+      },
+      {
+        "key": "G",
+        "text": "$6$",
+        "correct": false
+      },
+      {
+        "key": "H",
+        "text": "infinitely many",
+        "correct": false
+      }
+    ],
+    "working": "\\textbf{Hints (use only what you need):} \\textbf{Hint 1:} $\\ln$ is one-to-one, so the equation is $\\cos x=1-\\frac{2x}{3\\pi}$ --- but only where both sides are strictly positive. \\textbf{Hint 2:} Positivity forces $x<\\frac{3\\pi}{2}$ and $\\cos x>0$; for $x<0$ the line is above $1$, which $\\cos x$ can only match at $x=0$. \\textbf{Hint 3:} Check $x=0$ separately, then compare the two graphs on $\\left(0,\\frac{\\pi}{2}\\right)$.\n\n\\textbf{Solution.} Taking exponentials, $\\cos x=1-\\frac{2x}{3\\pi}$ subject to $\\cos x>0$ and $1-\\frac{2x}{3\\pi}>0$, i.e. $x<\\frac{3\\pi}{2}$. For $x<0$ the line exceeds $1\\ge\\cos x$, so no solutions. At $x=0$ both sides equal $1$: a solution. On $\\left(0,\\frac{\\pi}{2}\\right)$ the line falls linearly from $1$ while $\\cos x$ falls quadratically at first, so $\\cos x$ is briefly above the line; at $x=\\frac{\\pi}{2}$, $\\cos x=0<\\frac23$. One crossing follows, at $x\\approx0.43$. Beyond $\\frac{\\pi}{2}$, $\\cos x\\le0$ is excluded. Total: $2$.\n\n\\emph{Key insight:} The domain of $\\ln$ does more work than the graph sketch does --- and $x=0$ is a solution hiding in plain sight.\n\n\\textbf{What each wrong option catches:} \\textbf{A} --- concludes the curves cannot meet. \\textbf{B} --- misses the solution at $x=0$, where both sides equal $\\ln1$. \\textbf{D} --- counts a crossing in $x<0$ where the line lies above $1$. \\textbf{E} --- ignores the requirement $\\cos x>0$. \\textbf{H} --- ignores that the right-hand side eventually becomes negative."
+  },
+  {
+    "paper": "Paper 1",
+    "topic": "Calculus",
+    "difficulty": 7.6,
+    "source": "Rudra",
+    "stem": "A function $f$ satisfies $f(x)=f(8-x)$ for all real $x$. Given that $$\\left(\\int_{0}^{4}f(x)\\,\\mathrm{d}x\\right)^{2}=3\\int_{0}^{8}f(x)\\,\\mathrm{d}x-8,$$ find the sum of the possible values of $\\int_{0}^{4}f(x)\\,\\mathrm{d}x$.",
+    "options": [
+      {
+        "key": "A",
+        "text": "$2$",
+        "correct": false
+      },
+      {
+        "key": "B",
+        "text": "$3$",
+        "correct": false
+      },
+      {
+        "key": "C",
+        "text": "$4$",
+        "correct": false
+      },
+      {
+        "key": "D",
+        "text": "$6$",
+        "correct": true
+      },
+      {
+        "key": "E",
+        "text": "$8$",
+        "correct": false
+      },
+      {
+        "key": "F",
+        "text": "$12$",
+        "correct": false
+      }
+    ],
+    "working": "\\textbf{Hints (use only what you need):} \\textbf{Hint 1:} The condition says the graph is symmetric about a vertical line. Which one? \\textbf{Hint 2:} Symmetry about $x=4$ gives $\\int_{0}^{8}f=2\\int_{0}^{4}f$, so everything is in terms of a single unknown. \\textbf{Hint 3:} Put $S=\\int_{0}^{4}f$; the equation becomes $S^{2}=6S-8$.\n\n\\textbf{Solution.} $f(x)=f(8-x)$ means the graph is symmetric about $x=4$, so $\\int_{4}^{8}f=\\int_{0}^{4}f$ and therefore $\\int_{0}^{8}f=2S$ where $S=\\int_{0}^{4}f$. The equation becomes $S^{2}=6S-8$, i.e. $S^{2}-6S+8=0$, with roots $S=2$ and $S=4$. Their sum is $6$.\n\n\\emph{Key insight:} One symmetry statement collapses two unknown integrals into one, after which it is only a quadratic.\n\n\\textbf{What each wrong option catches:} \\textbf{A} --- gives only the smaller root. \\textbf{B} --- sums the roots of $S^{2}-3S+8=0$ (forgets to double the integral). \\textbf{C} --- gives only the larger root. \\textbf{E} --- sums the two possible values of $\\int_{0}^{8}f$ minus a constant. \\textbf{F} --- sums the possible values of $\\int_{0}^{8}f$ instead."
+  },
+  {
+    "paper": "Paper 1",
+    "topic": "Geometry",
+    "difficulty": 8.2,
+    "source": "Rudra",
+    "stem": "A point $A$ is chosen on the circle $(x-3)^{2}+(y-4)^{2}=1$ and a point $B$ is chosen on the circle $x^{2}+y^{2}=c$. Find the length of the interval of values of $c$, within $0<c<100$, for which the shortest possible distance $AB$ is less than $1$.",
+    "options": [
+      {
+        "key": "A",
+        "text": "$4$",
+        "correct": false
+      },
+      {
+        "key": "B",
+        "text": "$16$",
+        "correct": false
+      },
+      {
+        "key": "C",
+        "text": "$36$",
+        "correct": false
+      },
+      {
+        "key": "D",
+        "text": "$40$",
+        "correct": true
+      },
+      {
+        "key": "E",
+        "text": "$49$",
+        "correct": false
+      },
+      {
+        "key": "F",
+        "text": "$58$",
+        "correct": false
+      },
+      {
+        "key": "G",
+        "text": "$91$",
+        "correct": false
+      }
+    ],
+    "working": "\\textbf{Hints (use only what you need):} \\textbf{Hint 1:} Let the second circle have radius $R=\\sqrt{c}$. The centres are fixed --- how far apart are they? \\textbf{Hint 2:} With centre distance $5$ and radii $1$ and $R$, the shortest distance is $|5-R|-1$ when the circles are disjoint, and $0$ when they meet. \\textbf{Hint 3:} Solve $|5-R|-1<1$, i.e. $3<R<7$, then convert to $c$.\n\n\\textbf{Solution.} The circles have centres $(3,4)$ and $(0,0)$, distance $5$ apart, with radii $1$ and $R=\\sqrt{c}$. If they intersect the shortest distance is $0<1$. Otherwise the shortest distance is $|5-R|-1$, and requiring $|5-R|-1<1$ gives $|5-R|<2$, i.e. $3<R<7$. (The intersecting case sits inside this range, so the condition is exactly $3<R<7$.) Hence $9<c<49$, an interval of length $40$, entirely inside $0<c<100$.\n\n\\emph{Key insight:} Reducing both circles to ``centre distance and two radii'' handles the separated and nested cases in one inequality.\n\n\\textbf{What each wrong option catches:} \\textbf{A} --- gives the length of the interval of radii, not of $c$. \\textbf{B} --- squares the interval of radii $(3,7)$ instead of converting each endpoint. \\textbf{C} --- uses only the ``second circle inside the first'' case. \\textbf{E} --- gives the upper endpoint rather than the length. \\textbf{F} --- adds the endpoints $9$ and $49$ instead of subtracting. \\textbf{G} --- forgets that the configuration stops working once the small circle is deep inside."
+  }
+]
